@@ -8,14 +8,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
-  <nav class="float-nav">
-    <a href="index.html" class="orb">ト</a>
-    <a href="characters.html" class="orb">人</a>
-    <a href="world.html" class="orb">世</a>
-    <a href="story.html" class="orb">話</a>
-  </nav>
+  <canvas id="trail"></canvas>
+  <div class="hamburger"><span></span></div>
+  <div class="menu-overlay">
+    <nav>
+      <a href="index.html">トップ</a>
+      <a href="characters.html">キャラクター</a>
+      <a href="world.html">世界観</a>
+      <a href="story.html">物語</a>
+      <a href="https://kakuyomu.jp/works/11054822667900638036" target="_blank">カクヨムで読む</a>
+    </nav>
+  </div>
 
-  <section id="open" class="scene">
+  <section class="scene">
     <div class="stagger">
       <p class="tiny">AWN-0001-A</p>
       <h1 class="massive">虹色が<br>消えた</h1>
@@ -23,22 +28,23 @@
     </div>
   </section>
 
-  <section class="scene">
+  <section class="scene" style="min-height:70vh;">
     <div class="content">
       <h2 class="offset">半歩うしろに</h2>
       <p>そこにいたのは、銀髪のはかな美少女。<br>おとなしく、でも激重に、僕の後ろをてくてくと歩く。</p>
-      <p style="margin-top:20px;">現代ダンジョン社会を舞台に、消えた要塞の化身が日常に寄り添う物語。</p>
-      <div style="margin-top:40px;">
+      <p style="margin-top:18px; color:var(--text-soft);">現代ダンジョン社会を舞台に、消えた要塞の化身が日常に寄り添う物語。</p>
+      <div style="margin-top:36px;">
         <a href="characters.html" class="pulse-link">キャラクター</a>
-        <a href="world.html" class="pulse-link" style="margin-left:16px;">世界観</a>
-        <a href="story.html" class="pulse-link" style="margin-left:16px;">物語</a>
+        <a href="world.html" class="pulse-link">世界観</a>
+        <a href="story.html" class="pulse-link">物語</a>
       </div>
     </div>
   </section>
 
   <footer>
-    <a href="https://aw-anonymous-writer.github.io/" style="color:#6b4c9a; text-decoration:none;">← 公式サイト</a>
-    <span style="margin-left:20px;">AWN-0001-A</span>
+    <a href="https://aw-anonymous-writer.github.io/">← 公式サイト</a>
+    <span style="margin-left:16px;">AWN-0001-A</span>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>
