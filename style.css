@@ -1,0 +1,141 @@
+:root {
+  --void: #050508;
+  --iris: #c4b5fd;
+  --rainbow: linear-gradient(90deg, #ff6b9d, #c084fc, #60a5fa, #34d399);
+  --silver: #e2e8f0;
+  --soft: rgba(255,255,255,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--void);
+  color: var(--silver);
+  font-family: 'Noto Sans JP', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+.void {
+  position: fixed; inset: 0;
+  background: radial-gradient(circle at 30% 40%, rgba(192,132,252,0.08), transparent 50%),
+              radial-gradient(circle at 70% 60%, rgba(96,165,250,0.06), transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+
+#trail {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+}
+
+.float-nav {
+  position: fixed; right: 28px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 18px; z-index: 100;
+}
+.orb {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(196,181,253,0.15);
+  border: 1px solid rgba(196,181,253,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--iris); text-decoration: none; font-size: 0.85rem;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+.orb:hover {
+  background: rgba(196,181,253,0.35);
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgba(196,181,253,0.4);
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 2;
+  padding: 80px 40px;
+}
+
+.stagger { text-align: center; }
+.tiny { letter-spacing: 0.4em; color: var(--iris); font-size: 0.8rem; margin-bottom: 20px; }
+.massive {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  line-height: 0.95;
+  background: var(--rainbow);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 30px;
+}
+.whisper { font-size: 1.15rem; max-width: 480px; margin: 0 auto; color: #cbd5e1; }
+
+.follow-scene { background: linear-gradient(180deg, transparent, rgba(192,132,252,0.03)); }
+.offset {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  transform: translateX(-8%);
+  margin-bottom: 24px;
+}
+.content p { font-size: 1.2rem; max-width: 520px; }
+.interact-hint {
+  margin-top: 40px; font-size: 0.9rem; color: var(--iris);
+  animation: pulse 2.5s infinite;
+}
+
+.asymmetric {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  max-width: 900px; width: 100%;
+}
+.left-float { transform: translateY(-30px); }
+.right-float { transform: translateY(40px); }
+.asymmetric h3 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 2.2rem; margin-bottom: 16px;
+  background: var(--rainbow); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.chapter-title {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 3rem; margin-bottom: 40px; text-align: center;
+}
+.ch-cards {
+  display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px;
+}
+.ch-card {
+  background: var(--soft); border: 1px solid rgba(196,181,253,0.2);
+  padding: 28px 24px; border-radius: 20px; max-width: 280px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.4s;
+}
+.ch-card:hover { transform: translateY(-8px) rotate(1deg); }
+.ch-card span {
+  display: block; font-size: 0.8rem; color: var(--iris); margin-bottom: 12px; letter-spacing: 0.2em;
+}
+
+.pulse-link {
+  display: inline-block; padding: 14px 32px;
+  background: rgba(196,181,253,0.2); border: 1px solid var(--iris);
+  color: var(--silver); text-decoration: none; border-radius: 40px;
+  font-weight: 500; transition: all 0.3s;
+}
+.pulse-link:hover {
+  background: var(--iris); color: #050508;
+  box-shadow: 0 0 30px rgba(196,181,253,0.6);
+}
+
+.minimal {
+  position: relative; z-index: 2;
+  text-align: center; padding: 40px;
+  font-size: 0.85rem; color: #64748b;
+}
+.minimal a { color: var(--iris); text-decoration: none; margin-right: 20px; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .asymmetric { grid-template-columns: 1fr; gap: 40px; }
+  .left-float, .right-float { transform: none; }
+  .float-nav { right: 12px; }
+  .scene { padding: 60px 20px; }
+}
