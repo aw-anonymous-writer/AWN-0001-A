@@ -1,79 +1,92 @@
 :root {
-  --bg: #f8f4ef;
-  --accent: #6b4c9a;
-  --accent-soft: #a78bfa;
-  --gold: #d4a373;
-  --text: #2d241f;
-  --text-soft: #5c4a42;
+  --bg: #f7f3ee;
+  --accent: #5a4a7a;
+  --accent-soft: #8b7aa8;
+  --prism: #c9b8e0;
+  --text: #2c241e;
+  --text-soft: #5a4e46;
+  --card: #ffffff;
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   background: var(--bg);
-  background-image: radial-gradient(circle at 25% 25%, rgba(167,139,250,0.1), transparent 50%);
+  background-image: linear-gradient(180deg, rgba(201,184,224,0.08) 0%, transparent 40%);
   color: var(--text);
   font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.75;
   overflow-x: hidden;
 }
 
 .scene {
-  min-height: 90vh;
+  min-height: 85vh;
   display: flex; align-items: center; justify-content: center;
-  padding: 80px 24px;
+  padding: 90px 24px 60px;
   position: relative;
 }
-.stagger, .content { text-align: center; max-width: 640px; }
-.tiny { letter-spacing: 0.3em; color: var(--accent-soft); font-size: 0.85rem; }
+.stagger, .content { text-align: center; max-width: 680px; }
+.tiny { letter-spacing: 0.28em; color: var(--accent-soft); font-size: 0.82rem; }
 .massive {
   font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-size: clamp(2.8rem, 8vw, 5.8rem);
   color: var(--accent);
-  line-height: 1;
-  margin: 16px 0;
+  line-height: 1.05;
+  margin: 12px 0 20px;
 }
-.whisper { font-size: 1.15rem; color: var(--text-soft); }
+.whisper { font-size: 1.12rem; color: var(--text-soft); }
 .offset {
   font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-size: clamp(2rem, 5vw, 3.2rem);
   color: var(--accent);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 .asymmetric {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
-  max-width: 800px; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  max-width: 820px; width: 100%; margin-top: 30px;
 }
-.asymmetric h3 {
-  font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 1.8rem; color: var(--accent); margin-bottom: 12px;
-}
-.chapter-title {
-  font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 2.6rem; color: var(--accent); text-align: center; margin-bottom: 30px;
-}
-.ch-cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
 .ch-card {
-  background: white; border-radius: 20px; padding: 24px;
-  border: 1px solid rgba(107,76,154,0.15);
-  box-shadow: 0 8px 24px rgba(107,76,154,0.06);
-  max-width: 260px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px 24px;
+  border: 1px solid rgba(90,74,122,0.12);
+  box-shadow: 0 6px 20px rgba(90,74,122,0.05);
 }
+.ch-card h3 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.45rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.ch-card p { color: var(--text-soft); font-size: 0.98rem; }
 .pulse-link {
-  display: inline-block; margin-top: 30px; padding: 12px 28px;
-  background: var(--accent); color: white; text-decoration: none; border-radius: 30px;
+  display: inline-block;
+  margin: 8px;
+  padding: 11px 24px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 28px;
+  font-weight: 500;
 }
+.pulse-link:hover { background: #4a3a68; }
 .float-nav {
-  position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: 12px; z-index: 100;
+  position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 10px; z-index: 100;
 }
 .orb {
-  width: 40px; height: 40px; border-radius: 50%;
-  background: white; border: 1px solid rgba(107,76,154,0.3);
+  width: 42px; height: 42px; border-radius: 50%;
+  background: white;
+  border: 1px solid rgba(90,74,122,0.2);
   display: flex; align-items: center; justify-content: center;
-  color: var(--accent); text-decoration: none; font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
-footer { text-align: center; padding: 40px; color: var(--text-soft); }
+footer { text-align: center; padding: 40px 20px; color: var(--text-soft); font-size: 0.9rem; }
 
 @media (max-width: 768px) {
   .asymmetric { grid-template-columns: 1fr; }
   .float-nav { display: none; }
+  .scene { padding: 70px 16px 40px; }
 }
